@@ -1,5 +1,66 @@
 {
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/o-nas",
+      "destination": "/#o-nas",
+      "permanent": true
+    },
+    {
+      "source": "/referencie",
+      "destination": "/#realizacie",
+      "permanent": true
+    },
+    {
+      "source": "/kontakt",
+      "destination": "/#kontakt",
+      "permanent": true
+    },
+    {
+      "source": "/de/ueber-uns",
+      "destination": "/de#o-nas",
+      "permanent": true
+    },
+    {
+      "source": "/de/referenzen",
+      "destination": "/de#realizacie",
+      "permanent": true
+    },
+    {
+      "source": "/de/kontakt",
+      "destination": "/de#kontakt",
+      "permanent": true
+    },
+    {
+      "source": "/sluzby/zabezpecenie-smart",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/de/leistungen/sicherheit-smart",
+      "destination": "/de",
+      "permanent": true
+    },
+    {
+      "source": "/v2",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/v3",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/v3/de",
+      "destination": "/de",
+      "permanent": true
+    }
+  ],
   "rewrites": [
-    { "source": "/((?!.*\\.[\\w]{1,5}$).*)", "destination": "/index.html" }
+    {
+      "source": "/((?!.*\\.[\\w]{1,5}$).*)",
+      "destination": "/index.html"
+    }
   ]
 }
