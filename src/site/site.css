@@ -1,0 +1,470 @@
+@import "@fontsource-variable/archivo/wdth.css";
+
+/* Štýly webu (trieda v3-html na <html>) */
+html.v3-html {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  scroll-padding-top: 88px;
+}
+
+/* Farby v3: grafit, modrá, tyrkysové svetlo loga */
+html.v3-html {
+  --t3-bg: 242 243 241;
+  --t3-paper: 255 255 255;
+  --t3-ink: 13 16 20;
+  --t3-muted: 74 81 90;
+  --t3-line: 214 218 213;
+  --t3-accent: 22 96 245;
+  --t3-accent-deep: 14 71 194;
+  --t3-accent-soft: 143 178 255;
+  --t3-night: 13 16 20;
+  --t3-night-2: 23 27 32;
+  --t3-night-3: 30 35 42;
+  --t3-night-line: 42 48 55;
+  --t3-night-muted: 163 171 180;
+  --t3-hero: 5 7 11;
+  --t3-bar: 7 9 12;
+  --t3-ph: 217 221 216;
+  --t3-glow: 39 212 255;
+  --t3-glow2: 22 96 245;
+  --t3-glow-hot: 217 246 255;
+  --t3-mark-a: #1f7bff;
+  --t3-mark-b: #27d4ff;
+}
+
+html.v3-html,
+html.v3-html body {
+  background: rgb(var(--t3-bg));
+  color: rgb(var(--t3-ink));
+}
+
+html.v3-html body {
+  font-family: "Archivo Variable", system-ui, sans-serif;
+  font-stretch: 100%;
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+html.v3-html ::selection {
+  background: rgb(var(--t3-accent));
+  color: #fff;
+}
+
+html.v3-html input,
+html.v3-html textarea {
+  caret-color: rgb(var(--t3-accent));
+}
+
+html.v3-html :focus-visible {
+  outline: 2px solid rgb(var(--t3-accent));
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+html.v3-html .v3-dark :focus-visible {
+  outline-color: #fff;
+}
+
+html.v3-html ::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+html.v3-html ::-webkit-scrollbar-track {
+  background: rgb(var(--t3-line));
+}
+html.v3-html ::-webkit-scrollbar-thumb {
+  background: #9aa2aa;
+  border-radius: 10px;
+  border: 2px solid rgb(var(--t3-line));
+}
+html.v3-html ::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--t3-accent));
+}
+
+.v3-display {
+  font-family: "Archivo Variable", system-ui, sans-serif;
+  font-stretch: 108%;
+  font-weight: 760;
+  letter-spacing: -0.03em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+@media (min-width: 768px) {
+  .v3-display {
+    font-stretch: 120%;
+  }
+}
+
+.v3-title {
+  font-family: "Archivo Variable", system-ui, sans-serif;
+  font-stretch: 112%;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.v3-num {
+  font-variant-numeric: tabular-nums;
+}
+
+.v3-link {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.25em;
+  text-decoration-color: currentColor;
+}
+
+/* Tlačidlá: odozva na stlačenie */
+.v3-press {
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 200ms ease,
+    color 200ms ease,
+    border-color 200ms ease;
+}
+.v3-press:active {
+  transform: scale(0.97);
+}
+
+/* ---------- Úvod (z v1): logo, horizont, prach ---------- */
+
+.v3-hero {
+  background:
+    radial-gradient(60% 45% at 50% 46%, rgb(var(--t3-glow2) / 0.16), transparent 70%),
+    rgb(var(--t3-hero));
+}
+
+.v3-dust {
+  background-image:
+    radial-gradient(1px 1px at 20px 30px, rgba(255, 255, 255, 0.22), transparent),
+    radial-gradient(1px 1px at 40px 70px, rgba(255, 255, 255, 0.12), transparent),
+    radial-gradient(1.5px 1.5px at 50px 160px, rgba(255, 255, 255, 0.16), transparent),
+    radial-gradient(1px 1px at 90px 40px, rgba(255, 255, 255, 0.2), transparent),
+    radial-gradient(1px 1px at 130px 80px, rgba(255, 255, 255, 0.12), transparent);
+  background-size: 300px 300px;
+  opacity: 0.35;
+}
+
+.v3-mark path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+.v3-mark-glow {
+  filter: drop-shadow(0 0 18px rgb(var(--t3-glow) / 0.45)) drop-shadow(0 0 48px rgb(var(--t3-glow2) / 0.35));
+}
+
+.v3-reflection {
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.5), transparent 70%);
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.5), transparent 70%);
+}
+
+.v3-horizon {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgb(var(--t3-glow) / 0.85) 30%, rgb(var(--t3-glow-hot)) 50%, rgb(var(--t3-glow) / 0.85) 70%, transparent);
+  box-shadow: 0 0 14px rgb(var(--t3-glow) / 0.55);
+}
+
+.v3-horizon-glow {
+  height: 26px;
+  background: radial-gradient(50% 50% at 50% 50%, rgb(var(--t3-glow) / 0.28), transparent 70%);
+}
+
+.v3-beam {
+  width: 14%;
+  height: 3px;
+  top: -1px;
+  background: linear-gradient(90deg, transparent, rgb(var(--t3-glow-hot)), transparent);
+  filter: blur(1px);
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Ťahy znaku N sa nakreslia, potom sa rozsvieti žiara */
+  .v3-hero-in .v3-mark path {
+    animation: v3-draw 1100ms var(--ease-in-out) both;
+  }
+  .v3-hero-in .v3-mark path:nth-child(2) {
+    animation-delay: 160ms;
+  }
+  .v3-hero-in .v3-mark-glow {
+    animation: v3-glow 1200ms var(--ease-out) 700ms both;
+  }
+  .v3-hero-in .v3-reflection {
+    animation: v3-fade 1200ms var(--ease-out) 900ms both;
+  }
+  .v3-hero-in .v3-horizon-wrap {
+    animation: v3-horizon 1300ms var(--ease-in-out) 350ms both;
+  }
+  .v3-hero-in .v3-beam {
+    animation: v3-beam 7s linear 2.2s infinite;
+  }
+  .v3-hero-in .v3-up {
+    animation: v3-up 900ms var(--ease-out) both;
+    animation-delay: var(--d, 0ms);
+  }
+  .v3-hero-in .v3-dust {
+    animation: v3-dust 120s linear infinite;
+  }
+  .v3-float {
+    animation: v3-float 7s ease-in-out 2.4s infinite;
+  }
+}
+
+@keyframes v3-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes v3-glow {
+  from {
+    filter: drop-shadow(0 0 0 transparent) drop-shadow(0 0 0 transparent);
+  }
+}
+@keyframes v3-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes v3-horizon {
+  from {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+}
+@keyframes v3-beam {
+  0% {
+    left: -14%;
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  45% {
+    opacity: 1;
+  }
+  55%,
+  100% {
+    left: 100%;
+    opacity: 0;
+  }
+}
+@keyframes v3-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+    filter: blur(4px);
+  }
+}
+@keyframes v3-dust {
+  to {
+    background-position: 0 -300px;
+  }
+}
+@keyframes v3-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* ---------- Odkrývanie pri skrolovaní ---------- */
+
+html.v3-html [data-reveal] {
+  transition:
+    opacity 700ms var(--ease-out),
+    transform 900ms var(--ease-out);
+  transition-delay: var(--d, 0ms);
+}
+html.v3-html [data-reveal]:not([data-in]) {
+  opacity: 0;
+  transform: translateY(28px);
+}
+
+html.v3-html [data-reveal="clip"] {
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 1200ms var(--ease-in-out);
+  transition-delay: var(--d, 0ms);
+}
+html.v3-html [data-reveal="clip"]:not([data-in]) {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(0 0 100% 0);
+}
+html.v3-html [data-reveal="clip"] img {
+  transition: transform 1600ms var(--ease-out);
+  transition-delay: var(--d, 0ms);
+}
+html.v3-html [data-reveal="clip"]:not([data-in]) img {
+  transform: scale(1.12);
+}
+
+html.v3-html [data-reveal="line"] {
+  transform-origin: left center;
+  transition: transform 1000ms var(--ease-in-out);
+  transition-delay: var(--d, 0ms);
+}
+html.v3-html [data-reveal="line"]:not([data-in]) {
+  opacity: 1;
+  transform: scaleX(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.v3-html [data-reveal],
+  html.v3-html [data-reveal] img {
+    transform: none !important;
+    clip-path: none !important;
+    transition: opacity 300ms ease;
+  }
+}
+
+/* Hover len na zariadeniach s myšou */
+@media (hover: hover) and (pointer: fine) {
+  .v3-zoom img {
+    transition: transform 900ms var(--ease-out);
+  }
+  .v3-zoom:hover img {
+    transform: scale(1.04);
+  }
+  .v3-nudge:hover .v3-arrow {
+    transform: translateX(4px);
+  }
+}
+.v3-arrow {
+  transition: transform 200ms var(--ease-out);
+}
+
+/* Bočný panel projektu */
+.v3-drawer {
+  transform: translateX(100%);
+  transition: transform 300ms var(--ease-out);
+}
+.v3-drawer[data-open] {
+  transform: translateX(0);
+  transition: transform 500ms var(--ease-drawer);
+}
+.v3-scrim {
+  opacity: 0;
+  transition: opacity 250ms ease;
+}
+.v3-scrim[data-open] {
+  opacity: 1;
+  transition-duration: 400ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  .v3-drawer,
+  .v3-drawer[data-open] {
+    transform: none;
+    opacity: 0;
+    transition: opacity 200ms ease;
+  }
+  .v3-drawer[data-open] {
+    opacity: 1;
+  }
+}
+
+/* Fotka v galérii panelu: jemné prelínanie */
+.v3-crossfade {
+  animation: v3-fade 320ms ease both;
+}
+
+/* Prepínač jazyka: pilulka sa presunie (pohyb na obrazovke = ease-in-out) */
+.v3-switch-pill {
+  transition:
+    transform 420ms var(--ease-in-out),
+    background-color 420ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v3-switch-pill {
+    transition: background-color 200ms ease;
+  }
+}
+
+
+/* Realizácie: čiara s domčekom pri nadpise (čiary sa naťahujú, domček má pevný tvar) */
+.v3-hl-a,
+.v3-hl-b {
+  background: rgb(var(--t3-glow) / 0.85);
+  box-shadow: 0 0 6px rgb(var(--t3-glow) / 0.5);
+}
+.v3-hl-a {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 70%);
+  mask-image: linear-gradient(90deg, transparent, #000 70%);
+  transform-origin: left center;
+}
+.v3-hl-b {
+  -webkit-mask-image: linear-gradient(90deg, #000 10%, transparent);
+  mask-image: linear-gradient(90deg, #000 10%, transparent);
+  transform-origin: left center;
+}
+.v3-houseline path {
+  fill: none;
+  stroke: rgb(var(--t3-glow) / 0.85);
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  filter: drop-shadow(0 0 5px rgb(var(--t3-glow) / 0.55));
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal]:not([data-in]) .v3-hl-a,
+  [data-reveal]:not([data-in]) .v3-hl-b {
+    transform: scaleX(0);
+  }
+  [data-reveal]:not([data-in]) .v3-houseline path {
+    stroke-dashoffset: 1;
+  }
+  /* Spolu 4,5 s: ľavá čiara, domček, pravá čiara */
+  [data-reveal][data-in] .v3-hl-a {
+    transition: transform 1500ms cubic-bezier(0.45, 0, 0.55, 1) 600ms;
+  }
+  [data-reveal][data-in] .v3-houseline path {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 1500ms cubic-bezier(0.45, 0, 0.55, 1) 2100ms;
+  }
+  [data-reveal][data-in] .v3-hl-b {
+    transition: transform 1500ms cubic-bezier(0.45, 0, 0.55, 1) 3600ms;
+  }
+}
+
+/* Realizácie: fotka sa „rozsvieti“, keď karta vojde do obrazovky */
+.v3-lighton {
+  transition: filter 1100ms var(--ease-out);
+  transition-delay: calc(var(--d, 0ms) + 250ms);
+}
+[data-reveal]:not([data-in]) .v3-lighton {
+  filter: brightness(0.25) saturate(0.6);
+}
+
+/* Prúžky galérie na karte: len pri myši */
+.v3-scrub {
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .v3-scrub {
+    opacity: 1;
+  }
+}
+
+/* Realizácie: pomalší nástup kariet */
+#realizacie [data-reveal] {
+  transition:
+    opacity 1300ms var(--ease-out),
+    transform 1500ms var(--ease-out);
+  transition-delay: var(--d, 0ms);
+}
